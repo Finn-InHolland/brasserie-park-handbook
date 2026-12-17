@@ -27,6 +27,7 @@ js/app.js                       Pagina's, taal, fotoviewer, QR-code / Pages, lan
 assets/logo-brasserie-park.svg  Logo van brasseriepark.nl
 assets/logo-watermark.svg       Wit lijnlogo voor zalen zonder foto's / White outline logo for rooms without photos
 assets/hooiberg/                Foto's: <nummer>.jpg (1600 px) en <nummer>-sm.jpg (720 px)
+assets/<zaal-id>/               Hoofdfoto van de andere zalen / Main photo of the other rooms
 ```
 
 ## Foto's / Photos
@@ -58,9 +59,10 @@ videos: {
 ## Zalen / Rooms
 
 Elke zaal staat in `js/data.js`, met oppervlakte, capaciteit en beschrijving van brasseriepark.nl.
-Een zaal met `ready: false` heeft nog geen foto's: die toont een gekleurd vlak (`tone`) met het logo.
-Zodra er foto's zijn: zet ze in `assets/<zaal-id>/`, vul `hero`, `card`, `sectionPhotos` en per
-opstelling `photoGroups` en `videos` in (kijk hoe de Hooiberg het doet) en zet `ready: true`.
+Een zaal met `ready: false` heeft nog geen fotoalbum, video's en plattegrond: die onderdelen tonen een
+gekleurd vlak (`tone`) met het logo. De andere zalen hebben wel al één hoofdfoto (van brasseriepark.nl,
+in `assets/<zaal-id>/`). Zodra er meer foto's zijn: vul per opstelling `photoGroups` en `videos` in
+(kijk hoe de Hooiberg het doet), vul `sectionPhotos` aan en zet `ready: true`.
 
 ## Adressen / Addresses
 

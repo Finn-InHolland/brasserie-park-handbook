@@ -2,12 +2,14 @@
 // Elke tekst is een paar: [Nederlands, Engels].
 // Oppervlakte, capaciteit en beschrijving komen van brasseriepark.nl/zalen.
 // Foto's staan in assets/<zaal-id>/<nummer>.jpg (groot) en <nummer>-sm.jpg (klein).
-// Een zaal met `ready: false` heeft nog geen foto's, video's en plattegrond: die toont een
-// gekleurd vlak (`tone`) en "Coming soon". Check-list en uitleg werken voor elke zaal.
+// Een zaal met `ready: false` heeft nog geen fotoalbum, video's en plattegrond: die onderdelen tonen
+// een gekleurd vlak (`tone`) en "Coming soon". Wel kan hij al een hoofdfoto hebben (`hero`, `card`).
+// De hoofdfoto's van de andere zalen komen van brasseriepark.nl. Check-list en uitleg werken overal.
 // Video's: zet het pad of een YouTube-link bij `src` zodra ze er zijn (zie README).
 //
 // Brasserie Park Handbook: the rooms. Every text is a pair: [Dutch, English].
-// A room with `ready: false` has no photos, videos or floor plan yet and shows a coloured panel.
+// A room with `ready: false` has no photo album, videos or floor plan yet; those show a coloured panel.
+// It can already have a main photo (`hero`, `card`).
 
 (function () {
   "use strict";
@@ -201,13 +203,16 @@
     }
   };
 
-  // ---------- De andere zalen: nog zonder foto's / The other rooms: no photos yet ----------
+  // ---------- De andere zalen: één hoofdfoto, de rest volgt / The other rooms: one main photo, the rest follows ----------
 
   var herenkamer = {
     id: "herenkamer",
     name: "Herenkamer",
     ready: false,
-    tone: "#6B5141",
+    tone: "#4F5F63",
+    card: "herenkamer-3",
+    hero: "herenkamer-3",
+    sectionPhotos: { checklist: "herenkamer-3", uitleg: "herenkamer-3" },
     size: ["41 m²", "41 m²"],
     max: "35",
     intro: [
@@ -241,6 +246,9 @@
     name: "Tuinzaal",
     ready: false,
     tone: "#5F6B45",
+    card: "tuinzaal-4",
+    hero: "tuinzaal-4",
+    sectionPhotos: { checklist: "tuinzaal-4", uitleg: "tuinzaal-4" },
     size: ["44 m²", "44 m²"],
     max: "40",
     intro: [
@@ -275,7 +283,10 @@
     id: "blauwevogelzaal",
     name: "Blauwe Vogelzaal",
     ready: false,
-    tone: "#3F5566",
+    tone: "#2F4A78",
+    card: "blauwevogelzaal-4",
+    hero: "blauwevogelzaal-4",
+    sectionPhotos: { checklist: "blauwevogelzaal-4", uitleg: "blauwevogelzaal-4" },
     size: ["102 m²", "102 m²"],
     max: ["ca. 200", "approx. 200"],
     intro: [
@@ -324,6 +335,9 @@
     name: "Orangerie",
     ready: false,
     tone: "#C47852",
+    card: "orangerie-5",
+    hero: "orangerie-5",
+    sectionPhotos: { checklist: "orangerie-5", uitleg: "orangerie-5" },
     size: ["135 m²", "135 m²"],
     tagline: ["135 m² · samen met de Blauwe Vogelzaal", "135 m² · with the Blauwe Vogelzaal"],
     intro: [
@@ -357,6 +371,9 @@
     name: "Trouwtuin",
     ready: false,
     tone: "#8C9360",
+    card: "trouwtuin-1",
+    hero: "trouwtuin-1",
+    sectionPhotos: { checklist: "trouwtuin-1", uitleg: "trouwtuin-1" },
     sizeLabel: ["Locatie", "Location"],
     size: ["Buiten", "Outdoors"],
     max: "100",
