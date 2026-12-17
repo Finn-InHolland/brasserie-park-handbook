@@ -76,8 +76,9 @@ Oude links zonder zaal (`#/fotos/borrel`) openen nog steeds de Hooiberg.
 ## Check-list
 
 De punten staan in `js/checklists.js`, per fase (opbouwen, afbouwen) en per soort opstelling.
-Een punt kan alleen gelden voor bepaalde opstellingen (`types`) of zalen (`if`: bv. `terras`,
-`haard`, `bar`). Aantallen (`{chairs}`, `{standing}`, `{tables}`) komen uit de plattegrond.
+Alleen wat je in de zaal doet: tafels en stoelen, dekken, techniek en een laatste controle.
+Een punt kan alleen gelden voor bepaalde opstellingen (`types`) of zalen (`if`: bv. `screen`,
+`music`, `outdoor`). Aantallen (`{chairs}`, `{standing}`, `{tables}`) komen uit de plattegrond.
 Punten die alleen voor één zaal gelden staan in `js/data.js` bij die zaal onder `checklist`.
 Vinkjes worden per zaal, opstelling en fase op het apparaat bewaard. Met **Printen** krijg je een
 papieren lijst.

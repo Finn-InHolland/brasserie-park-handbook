@@ -320,13 +320,6 @@
       ["Muziek en DJ aansluiten", "Connecting music and the DJ"],
       ["Samen met de Orangerie", "Together with the Orangerie"]
     ],
-    checklist: {
-      opbouwen: {
-        final: [
-          { id: "bv-chandeliers", first: true, t: ["Kroonluchters aan.", "Chandeliers on."] }
-        ]
-      }
-    },
     setups: [{ setup: "feest" }, { setup: "diner" }, { setup: "theater" }]
   };
 
