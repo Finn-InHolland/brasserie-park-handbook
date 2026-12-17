@@ -1,13 +1,15 @@
-# Brasserie Park Handboek: prototype Hooiberg
+# Brasserie Park Handboek
 
 Prototype van een web-app voor de medewerkers van Brasserie Park, voor het klaarzetten en afbouwen
-van de zalen. Voor nu alleen de **Hooiberg**: video's, foto's en een plattegrond die is getekend op
-basis van de foto's. Check-list en uitleg staan op "Coming soon". Gemaakt als schoolproject.
-Vooral voor de telefoon, werkt ook op de pc. Nederlands en Engels.
+van de zalen. Alle zes zalen staan erin. De **Hooiberg** is uitgewerkt: video's, foto's, plattegrond,
+check-list en uitleg. Bij de andere zalen (Herenkamer, Tuinzaal, Blauwe Vogelzaal, Orangerie,
+Trouwtuin) werken de check-list en uitleg al; video's, foto's en plattegrond staan op "Coming soon".
+Gemaakt als schoolproject. Vooral voor de telefoon, werkt ook op de pc. Nederlands en Engels.
 
-A prototype web app for Brasserie Park staff, for setting up and clearing the rooms. For now only the
-**Hooiberg**: videos, photos and a floor plan drawn from the photos. Checklist and info are "Coming
-soon". Made as a school project. Phone-first, also works on PC. Dutch and English.
+A prototype web app for Brasserie Park staff, for setting up and clearing the rooms. All six rooms are
+in it. The **Hooiberg** is complete: videos, photos, floor plan, checklist and info. For the other
+rooms the checklist and info already work; videos, photos and floor plan are "Coming soon".
+Made as a school project. Phone-first, also works on PC. Dutch and English.
 
 Live: https://finn-inholland.github.io/brasserie-park-handbook/
 
@@ -16,10 +18,14 @@ Live: https://finn-inholland.github.io/brasserie-park-handbook/
 ```
 index.html                      De pagina / The page shell
 css/style.css                   Huisstijl en opmaak / Brand styling
-js/data.js                      ALLE INHOUD van de Hooiberg / ALL Hooiberg content
+js/data.js                      ALLE ZALEN: teksten, foto's, video's / ALL rooms: texts, photos, videos
+js/layouts.js                   Meubels op de plattegrond van de Hooiberg / Hooiberg floor-plan furniture
+js/checklists.js                Check-lists opbouwen en afbouwen / Setup and teardown checklists
+js/editor.js                    Plattegrond-editor / Floor-plan editor
 js/plans.js                     Tekent de plattegrond / Draws the floor plan
 js/app.js                       Pagina's, taal, fotoviewer, QR-code / Pages, language, photo viewer, QR code
 assets/logo-brasserie-park.svg  Logo van brasseriepark.nl
+assets/logo-watermark.svg       Wit lijnlogo voor zalen zonder foto's / White outline logo for rooms without photos
 assets/hooiberg/                Foto's: <nummer>.jpg (1600 px) en <nummer>-sm.jpg (720 px)
 ```
 
@@ -49,10 +55,30 @@ videos: {
 },
 ```
 
-## Opstellingen / Layouts
+## Zalen / Rooms
 
-Bij Video's, Foto's en Plattegrond kies je Diner, Borrel of Losse tafels. De keuze staat ook in het adres,
-zodat je direct kunt linken: `#/fotos/borrel`, `#/plattegrond/losse-tafels`.
+Elke zaal staat in `js/data.js`, met oppervlakte, capaciteit en beschrijving van brasseriepark.nl.
+Een zaal met `ready: false` heeft nog geen foto's: die toont een gekleurd vlak (`tone`) met het logo.
+Zodra er foto's zijn: zet ze in `assets/<zaal-id>/`, vul `hero`, `card`, `sectionPhotos` en per
+opstelling `photoGroups` en `videos` in (kijk hoe de Hooiberg het doet) en zet `ready: true`.
+
+## Adressen / Addresses
+
+- `#/`: alle zalen / all rooms
+- `#/zaal/hooiberg`: startpagina van een zaal / a room's start page
+- `#/zaal/hooiberg/fotos/borrel`: onderdeel + opstelling / section + layout
+- `#/zaal/hooiberg/checklist/diner/afbouwen`: check-list + opstelling + fase / checklist + layout + phase
+
+Oude links zonder zaal (`#/fotos/borrel`) openen nog steeds de Hooiberg.
+
+## Check-list
+
+De punten staan in `js/checklists.js`, per fase (opbouwen, afbouwen) en per soort opstelling.
+Een punt kan alleen gelden voor bepaalde opstellingen (`types`) of zalen (`if`: bv. `terras`,
+`haard`, `bar`). Aantallen (`{chairs}`, `{standing}`, `{tables}`) komen uit de plattegrond.
+Punten die alleen voor één zaal gelden staan in `js/data.js` bij die zaal onder `checklist`.
+Vinkjes worden per zaal, opstelling en fase op het apparaat bewaard. Met **Printen** krijg je een
+papieren lijst.
 
 ## Plattegrond / Floor plan
 
@@ -78,9 +104,9 @@ Wijzigingen blijven op je eigen apparaat tot je ze op de site zet:
 
 ## QR-code
 
-Ga naar `#/qr` (https://finn-inholland.github.io/brasserie-park-handbook/#/qr) en druk op
-**Printen**. De code opent de startpagina van het handboek en wijst automatisch naar het adres
-waarop de site draait.
+Elke zaal heeft een eigen QR-code: `#/zaal/<zaal-id>/qr` (ook te vinden onderaan **Uitleg**).
+Die opent direct die zaal. `#/qr` geeft één code voor het hele handboek (alle zalen).
+Druk op **Printen**. De codes wijzen automatisch naar het adres waarop de site draait.
 
 ## Huisstijl / Brand
 

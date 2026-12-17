@@ -684,6 +684,7 @@ button {
 
 .seg {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   max-width: 420px;
   margin-bottom: 18px;
@@ -693,7 +694,7 @@ button {
 }
 
 .seg button {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 44px;
   padding: 0 8px;
   border: 0;
@@ -846,6 +847,488 @@ button {
 
 .soon p {
   color: rgba(248, 247, 239, 0.88);
+}
+
+/* ---------- Kleurvlak voor zalen zonder foto's / Colour panel for rooms without photos ---------- */
+.art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(255, 255, 255, 0.18), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 16px),
+    var(--tone, var(--slate));
+  transition: transform 0.4s ease;
+}
+
+.art::after {
+  position: absolute;
+  right: -8%;
+  bottom: -16%;
+  width: 62%;
+  max-width: 420px;
+  aspect-ratio: 220 / 205;
+  background: url("../assets/logo-watermark.svg") no-repeat center / contain;
+  opacity: 0.2;
+  transform: rotate(-12deg);
+  content: "";
+}
+
+/* Groot vlak bovenaan: logo hoger, boven de tekst / Large panel at the top: logo higher, above the text */
+.hero .art::after {
+  top: 9%;
+  right: -10%;
+  bottom: auto;
+  width: 78%;
+}
+
+.photo-card:hover .art,
+.strip-room:hover .art {
+  transform: scale(1.04);
+}
+
+.video-ph .art {
+  filter: brightness(0.85);
+}
+
+.badge {
+  justify-self: start;
+  width: max-content;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  background: var(--terra);
+  color: #fff;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* ---------- Alle zalen / All rooms ---------- */
+.room-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room-cards li:first-child,
+.room-cards li:nth-child(even):last-child {
+  grid-column: 1 / -1;
+}
+
+.room-cards li:first-child .photo-card {
+  min-height: 240px;
+}
+
+.room-card .photo-card-title {
+  overflow-wrap: anywhere;
+}
+
+/* Andere zalen, onder op de pagina van een zaal / Other rooms, at the bottom of a room's page */
+.strip-room {
+  position: relative;
+  display: grid;
+  align-items: end;
+  width: 220px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--slate);
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.strip-room img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.strip-room::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 24, 23, 0) 30%, rgba(20, 24, 23, 0.85) 100%);
+  content: "";
+}
+
+.strip-room-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  padding: 12px;
+}
+
+.strip-room-name {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* ---------- Nog geen foto's of plattegrond / No photos or floor plan yet ---------- */
+.gallery-ph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 12px;
+  color: var(--cream);
+}
+
+.gallery-ph-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.plan-ph {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  min-height: 300px;
+  padding: 24px;
+  background: var(--paper);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+.plan-ph .icon {
+  width: 44px;
+  height: 44px;
+}
+
+.plan-ph strong {
+  color: var(--slate-2);
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+/* ---------- Check-list ---------- */
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--slate);
+}
+
+.btn-ghost:hover {
+  background: var(--paper);
+  border-color: var(--slate-2);
+}
+
+.check-progress {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  margin: 0 -16px 18px;
+  padding: 18px 16px 10px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.check-bar {
+  height: 10px;
+  overflow: hidden;
+  background: var(--cream-2);
+  border-radius: 999px;
+}
+
+.check-bar span {
+  display: block;
+  height: 100%;
+  background: var(--sage-dark);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.check-progress p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.check-pct {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.check-done {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: var(--sage-dark);
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.section-checklist.is-done .check-done {
+  display: flex;
+}
+
+.check-group {
+  margin-bottom: 24px;
+}
+
+.check-group .block-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.check-group-count {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.check-group.is-complete .check-group-count {
+  color: var(--sage-dark);
+}
+
+.checklist {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.checklist li + li {
+  border-top: 1px solid var(--line);
+}
+
+.check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 56px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+/* Het echte vakje is onzichtbaar maar wel bereikbaar met het toetsenbord */
+/* The real checkbox is hidden but still reachable with the keyboard */
+.check input {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  opacity: 0;
+}
+
+.check-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  background: #fff;
+  border: 2px solid var(--slate-2);
+  border-radius: 7px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.check input:checked + .check-box {
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+}
+
+.check input:checked + .check-box::after {
+  width: 7px;
+  height: 13px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  transform: translateY(-2px) rotate(45deg);
+  content: "";
+}
+
+.check input:focus-visible + .check-box {
+  outline: 3px solid var(--terra);
+  outline-offset: 2px;
+}
+
+.check-text {
+  padding-top: 1px;
+  line-height: 1.4;
+}
+
+.check input:checked ~ .check-text {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(110, 122, 118, 0.6);
+}
+
+.check-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: -8px 0 12px 56px;
+  color: var(--terra-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.check-link .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.check-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.print-only {
+  display: none;
+}
+
+/* ---------- Uitleg / Info ---------- */
+.info-note {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-left: 4px solid var(--terra);
+  border-radius: 10px;
+}
+
+.info-head {
+  margin-top: 30px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 6px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.topics {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.topic-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: var(--cream-2);
+  color: var(--slate-2);
+  border-radius: 50%;
+}
+
+.topic strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.topic small {
+  color: var(--terra-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.info-qr {
+  margin-top: 30px;
+}
+
+.qr-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.qr-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 8px 0 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.qr-links .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Op de pagina met alle zalen is er geen menu / The all-rooms page has no menu */
+.tabbar[hidden] {
+  display: none;
+}
+
+.no-tabbar .view {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* ---------- Plattegrond-editor / Floor-plan editor ---------- */
@@ -1377,8 +1860,51 @@ button {
     margin-top: 0;
   }
 
-  .soon {
-    min-height: 460px;
+  .room-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .room-cards li:nth-child(even):last-child {
+    grid-column: auto;
+  }
+
+  .room-cards li:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .room-cards li:first-child .photo-card {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .room-cards .photo-card {
+    min-height: 240px;
+  }
+
+  .strip-room {
+    width: 300px;
+    height: 200px;
+  }
+
+  .gallery li:first-child .gallery-ph {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .check-progress {
+    top: calc(var(--header-h) + 52px);
+    margin: 0 0 18px;
+    padding: 12px 0 10px;
+  }
+
+  .section-checklist {
+    max-width: 760px;
+  }
+
+  .topics {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -1437,5 +1963,45 @@ button {
 
   .qr-scan {
     font-size: 16pt;
+  }
+
+  /* Check-list op papier / Checklist on paper */
+  .banner {
+    display: none;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  .print-title {
+    margin-bottom: 8mm;
+    font-family: var(--font-head);
+    font-size: 18pt;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .section-body {
+    padding: 0;
+  }
+
+  .check-group {
+    break-inside: avoid;
+    margin-bottom: 6mm;
+  }
+
+  .checklist {
+    border-radius: 0;
+  }
+
+  .check {
+    min-height: 0;
+    padding: 2.5mm 3mm;
+  }
+
+  .check input:checked ~ .check-text {
+    color: inherit;
+    text-decoration: none;
   }
 }
